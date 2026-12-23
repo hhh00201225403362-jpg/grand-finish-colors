@@ -614,7 +614,7 @@ button {
   color: var(--gold-deep);
 }
 
-/* Supporting Capabilities Row */
+/* Supporting Capabilities Grid (All Paint Types) */
 .capabilities-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -623,26 +623,86 @@ button {
 }
 
 .capability-item {
-  padding: 1.75rem 1.5rem;
+  padding: 1.65rem 1.5rem;
   border-inline-start: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
 }
 
-.capability-item:first-child {
+.capability-item:nth-child(3n + 1) {
   border-inline-start: none;
   padding-inline-start: 0;
+}
+
+.capability-item:nth-child(-n + 3) {
+  border-top: none;
 }
 
 .capability-item h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--gold-light);
   margin-bottom: 0.45rem;
 }
 
 .capability-item p {
   font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.72;
+}
+
+/* Facebook Real Photos & Videos Banner */
+.fb-media-banner {
+  margin-top: 2.5rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  background: linear-gradient(125deg, rgba(212, 175, 114, 0.08) 0%, rgba(19, 21, 24, 0.96) 55%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.fb-media-banner h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.fb-media-banner p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.phone-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  direction: ltr;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.phone-link:hover {
+  color: var(--gold-light);
+}
+
+.phone-tag {
+  direction: rtl;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold);
 }
 
 /* ==========================================================================
@@ -1583,7 +1643,8 @@ input[type='range'].gold-range::-moz-range-thumb {
     grid-template-columns: 1fr;
   }
 
-  .capability-item {
+  .capability-item,
+  .capability-item:nth-child(-n + 3) {
     border-inline-start: none;
     border-top: 1px solid var(--border-subtle);
     padding: 1.35rem 0;

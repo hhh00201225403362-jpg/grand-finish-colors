@@ -239,7 +239,7 @@
         notes.value = notes.value.trim() ? `${notes.value.trim()}\n${line}` : line;
       }
       if (serviceSelect && (selectedFinish === 'velvet' || selectedFinish === 'metallic')) {
-        serviceSelect.value = 'دهانات ديكورية (قطيفة / ستوكو / ترافرتين)';
+        serviceSelect.value = 'دهانات ديكورية (قطيفة / ستوكو / ترافرتين / مارمورينو)';
       }
       $('#contact').scrollIntoView({ behavior: 'smooth' });
       showToast('تمت إضافة اللون المختار إلى نموذج طلب المعاينة');
@@ -433,7 +433,12 @@
         `الخدمة: ${service}\n` +
         `التفاصيل: ${notes}`;
 
-      formSuccessText.textContent = `شكراً يا ${name}! تم تجهيز طلب المعاينة الخاصة بك (${service}). اضغط «أرسل عبر فيسبوك» لفتح صفحتنا ولصق الطلب مباشرة، أو انسخ التفاصيل.`;
+      const waBtn = $('#open-wa-btn');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/201225403362?text=${encodeURIComponent(lastSummary)}`;
+      }
+
+      formSuccessText.textContent = `شكراً يا ${name}! تم تجهيز طلب المعاينة (${service}). اضغط «أرسل عبر واتساب» لإرسال التفاصيل مباشرة إلى 01225403362، أو عبر صفحتنا على فيسبوك.`;
       formSuccess.classList.add('visible');
       showToast('تم تجهيز طلب المعاينة بنجاح');
     });
